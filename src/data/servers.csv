@@ -29,3 +29,33 @@ enshrouded-server-large-xserver,Enshrouded,大規模,9人以上またはMOD/設�
 terraria-server-small-xserver,Terraria,少人数,2〜4人,なし,2GB,Xserver VPS,2GBプラン,"約1,100円",conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,非常に軽量なゲームのためバニラの通常マルチなら2GBプランで余裕で動作します。
 terraria-server-medium-xserver,Terraria,中規模,5〜8人,軽度,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,ボス戦時の弾幕やアイテムドロップが密集しても4GBあれば遅延が起きません。
 terraria-server-large-xserver,Terraria,大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（tModLoaderサーバー設定あり）,大型MOD（Calamityなど）を導入したマルチプレイでは8GB以上のメモリが安定します。
+corekeeper-server-small-xserver,Core Keeper,少人数,2〜4人,なし,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,見下ろし型2Dサンドボックスのため少人数なら4GBで軽快に動作します。
+corekeeper-server-medium-xserver,Core Keeper,中規模,5〜8人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,自動化施設の稼働や広域地下マップの同時探索による負荷を8GBで防ぎます。
+corekeeper-server-large-xserver,Core Keeper,大規模,8人以上または設定拡張,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（ワールド設定管理あり）,最大人数での同時プレイや大量のMob湧きトラップ構築でも8GBが推奨です。
+satisfactory-server-small-xserver,Satisfactory,少人数,2〜4人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★☆☆（専用テンプレートあり即起動）,公式推奨要件が12GB以上のため序盤の少人数マルチでも16GBプランが必須です。
+satisfactory-server-medium-xserver,Satisfactory,中規模,5〜8人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（自動セーブ間隔調整推奨）,中盤以降のコンベア・工場拡大に伴うメモリ消費を16GBで耐え抜きます。
+satisfactory-server-large-xserver,Satisfactory,大規模,8人以上または超巨大工場,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★★（セーブデータ肥大化対応）,全マップ規模の自動化ライン構築や大人数プレイ時のクラッシュを32GBで防ぎます。
+ark-se-server-small-xserver,ARK: Survival Evolved,少人数,2〜4人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,旧作ASEはASAより軽量なため4人バニラであれば8GBで十分楽しめます。
+ark-se-server-medium-xserver,ARK: Survival Evolved,中規模,5〜8人,軽度,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（定期再起動スクリプト推奨）,テイム生物の増加や複数拠点管理によるメモリリークを16GBで防ぎます。
+ark-se-server-large-xserver,ARK: Survival Evolved,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★★（Steam Workshop MOD多数）,大容量MODマップやテイム上限解放サーバーの長期運用には32GBが必須です。
+soft-server-small-xserver,Sons of the Forest,少人数,2〜4人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,グラフィック重視のタイトルですがサーバー側は8GBメモリで安定動作します。
+soft-server-medium-xserver,Sons of the Forest,中規模,5〜8人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（設定ファイル直接調整あり）,大規模な丸太建築や敵NPCの同時襲撃時のラグを16GBプランで防ぎます。
+soft-server-large-xserver,Sons of the Forest,大規模,8人(上限)または建築拡張,あり,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（セーブデータバックアップ必須）,最大上限人数での探索と拠点拡大を安定して処理するために16GBが安心です。
+unturned-server-small-xserver,Unturned,少人数,2〜4人,なし,2GB,Xserver VPS,2GBプラン,"約1,100円",conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,低ポリゴンの軽量サバイバルゲームのため少人数なら2GBでコスト最優先運用が可能です。
+unturned-server-medium-xserver,Unturned,中規模,5〜10人,軽度,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,ワークショップのカスタムマップや車両・銃器MOD導入に対応する4GB構成です。
+unturned-server-large-xserver,Unturned,大規模,10人以上またはPvPサーバー,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（RocketMod/プラグイン管理）,20人以上の同時接続や多数のプラグインを組み込んだ公開PvP鯖には8GBが最適です。
+assettocorsa-server-small-xserver,Assetto Corsa,少人数,2〜4人,なし,2GB,Xserver VPS,2GBプラン,"約1,100円",conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,フレンドとのタイムアタックや練習走行であれば軽量な2GBプランで快適に動きます。
+assettocorsa-server-medium-xserver,Assetto Corsa,中規模,5〜12人,軽度,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★★☆（MODコース/車両設定あり）,首都高MOD（SRP）やカスタムカーを導入したドリフト・周回マルチには4GBが適しています。
+assettocorsa-server-large-xserver,Assetto Corsa,大規模,13人以上または24人フルグリッド,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（Content Manager連携設定）,24台フルグリッドレースやAI車混在のオンライン走行会には8GBが推奨されます。
+theforest-server-small-xserver,The Forest,少人数,2〜4人,なし,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,前作フォレストは非常に軽量化されており4人協力プレイなら4GBで快適です。
+theforest-server-medium-xserver,The Forest,中規模,5〜8人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,巨大拠点の建設や食人族の大群迎撃時でも8GBあればFPS低下を起こしません。
+theforest-server-large-xserver,The Forest,大規模,8人(上限)またはMOD導入,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（外部ツール設定管理あり）,設定変更による人数上限解放やMOD環境での長期サバイバルには8GBが最適です。
+dayz-server-small-xserver,DayZ,少人数,2〜4人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,広大なマップとアイテム生成負荷のため少人数でも最低8GBのメモリが必要です。
+dayz-server-medium-xserver,DayZ,中規模,5〜15人,軽度,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（XML設定・ルート調整あり）,ゾンビ・動物のスポーン処理や探索エリア分散に対応するため16GBが安定基準です。
+dayz-server-large-xserver,DayZ,大規模,16人以上またはMOD拡張,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★★（大型マップ・独自MOD管理）,Trader等の大型MODパックや大人数PvPサーバー運用には32GB構成が安心です。
+conan-server-small-xserver,Conan Exiles,少人数,2〜4人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,追従者NPC（奴隷）の処理があるため少人数でも8GBプランが推奨されます。
+conan-server-medium-xserver,Conan Exiles,中規模,5〜10人,軽度,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（粛清イベント負荷対策推奨）,各プレイヤーの大規模拠点と粛清イベントの同時発生に耐えるため16GBが最適です。
+conan-server-large-xserver,Conan Exiles,大規模,11人以上またはMOD拡張,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★★（建築上限・MOD競合管理）,大型MOD導入や多数の奴隷・建築が密集するクラン抗争には32GBが必須となります。
+factorio-server-small-xserver,Factorio,少人数,2〜4人,なし,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,ロケット打ち上げまでの標準的な工場規模であれば4GBで非常に軽快に動きます。
+factorio-server-medium-xserver,Factorio,中規模,5〜8人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,メガベース（超巨大工場）化に伴う大量の搬送ベルトと物流ロボット処理を8GBで支えます。
+factorio-server-large-xserver,Factorio,大規模,9人以上または大型MOD,あり,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（Space Exploration等MOD対応）,Space Exploration等の超大型MOD環境やメガファクトリー長期稼働には16GBが推奨です。
