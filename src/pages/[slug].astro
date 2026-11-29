@@ -1,0 +1,86 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse } from 'csv-parse/sync';
+
+export async function getStaticPaths() {
+  const csvFilePath = path.resolve('./src/data/servers.csv');
+  const fileContent = fs.readFileSync(csvFilePath, 'utf-8');
+  
+  const records = parse(fileContent, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true,
+  });
+
+  return records.map((record) => {
+    return {
+      params: { slug: record.slug },
+      props: { item: record },
+    };
+  });
+}
+
+const { item } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{item.game_name}サーバー推奨スペック・プラン判定【{item.player_count}】</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 760px; margin: 0 auto; padding: 20px; }
+    .badge { display: inline-block; background: #e2e8f0; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; margin: 20px 0; background: #f8fafc; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .spec-table th, .spec-table td { border-bottom: 1px solid #e2e8f0; padding: 10px; text-align: left; }
+    .spec-table th { background: #edf2f7; width: 35%; }
+    .cta-button { display: block; text-align: center; background: #0284c7; color: #fff; font-weight: bold; font-size: 1.1rem; padding: 14px; border-radius: 6px; text-decoration: none; margin-top: 20px; }
+    .cta-button:hover { background: #0369a1; }
+    .note { font-size: 0.9rem; color: #64748b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="badge">{item.game_name} / {item.scale_label}環境</div>
+  <h1>{item.game_name} マルチサーバー推奨スペック判定</h1>
+  <p><strong>想定プレイ人数：</strong>{item.player_count} ｜ <strong>MOD導入：</strong>{item.mod_support}</p>
+
+  <div class="card">
+    <h2>結論：推奨プラン</h2>
+    <table class="spec-table">
+      <tr>
+        <th>推奨VPS</th>
+        <td><strong>{item.recommended_vps}</strong></td>
+      </tr>
+      <tr>
+        <th>必要メモリ (RAM)</th>
+        <td><strong>{item.required_ram}</strong></td>
+      </tr>
+      <tr>
+        <th>推奨プラン名</th>
+        <td>{item.plan_name}</td>
+      </tr>
+      <tr>
+        <th>月額料金の目安</th>
+        <td>{item.monthly_fee}</td>
+      </tr>
+      <tr>
+        <th>導入難易度</th>
+        <td>{item.setup_difficulty}</td>
+      </tr>
+    </table>
+
+    <div style="margin-top: 16px;">
+      <strong>選定理由：</strong>
+      <p style="margin-top: 4px;">{item.recommend_reason}</p>
+    </div>
+
+    <a href="#" class="cta-button">
+      {item.recommended_vps} 公式で {item.plan_name} を確認する →
+    </a>
+    <p class="note">※テンプレートを利用すれば初期コマンド入力なしで数分で立ち上がります。</p>
+  </div>
+</body>
+</html>

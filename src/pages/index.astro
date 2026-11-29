@@ -1,11 +1,54 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse } from 'csv-parse/sync';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// CSVデータの読み込み
+const csvFilePath = path.resolve('./src/data/servers.csv');
+const fileContent = fs.readFileSync(csvFilePath, 'utf-8');
+
+const records = parse(fileContent, {
+  columns: true,
+  skip_empty_lines: true,
+  trim: true,
+});
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゲーム別マルチサーバー推奨スペック・VPSプラン判定一覧</title>
+  <meta name="description" content="パルワールド、マイクラ、ARKなど主要Steamゲームのマルチプレイに最適なVPSプランと必要メモリ容量の早見表一覧。" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 1.6rem; border-bottom: 2px solid #0284c7; padding-bottom: 8px; }
+    p.sub { color: #64748b; font-size: 0.95rem; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); text-decoration: none; color: inherit; display: block; transition: transform 0.1s, border-color 0.1s; }
+    .card:hover { transform: translateY(-2px); border-color: #0284c7; }
+    .badge { display: inline-block; background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-bottom: 6px; }
+    .game-title { font-size: 1.05rem; font-weight: bold; margin-bottom: 4px; color: #0f172a; }
+    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 8px; }
+    .spec-summary { font-size: 0.85rem; background: #f8fafc; padding: 6px 10px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>ゲーム別マルチサーバー推奨スペック判定一覧</h1>
+  <p class="sub">プレイ人数やMODの有無に合わせた最適なVPSプラン（ConoHa / Xserver）の推奨早見表です。</p>
+
+  <div class="grid">
+    {records.map((item) => (
+      <a href={`/${item.slug}`} class="card">
+        <span class="badge">{item.scale_label}（{item.player_count}）</span>
+        <div class="game-title">{item.game_name}</div>
+        <div class="meta">MOD: {item.mod_support}</div>
+        <div class="spec-summary">
+          <strong>推奨:</strong> {item.required_ram} / {item.plan_name}
+        </div>
+      </a>
+    ))}
+  </div>
+</body>
+</html>
