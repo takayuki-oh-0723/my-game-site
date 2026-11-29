@@ -1,31 +1,31 @@
 slug,game_name,scale_label,player_count,mod_support,required_ram,recommended_vps,plan_name,monthly_fee,conoha_link_key,xserver_link_key,setup_difficulty,recommend_reason
-palworld-server-small-conoha,パルワールド,少人数,2〜4人,なし,8GB,ConoHa for GAME,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,メモリ消費が激しいゲームのため4人以下でも8GBが必須となり最も安定稼働します。
-palworld-server-medium-conoha,パルワールド,中規模,5〜8人,なし,16GB,ConoHa for GAME,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★☆☆（専用テンプレートあり即起動）,拠点作業やマルチ探索時のメモリリークに耐えるため中規模では16GBが推奨されます。
-palworld-server-large-xserver,パルワールド,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,約18000円,conoha_32gb,xserver_32gb,★★☆（設定変更や定期再起動が必要）,拠点密集や大規模同時接続によるクラッシュを防ぐため32GBの潤沢なメモリが必要です。
-minecraft-java-small-xserver,マインクラフト (Minecraft Java版),少人数,2〜4人,なし,2GB,Xserver VPS,2GBプラン,約1100円,conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,バニラの少人数プレイなら2GBで十分快適に動作し月額コストを最小限に抑えられます。
-minecraft-java-medium-conoha,マインクラフト (Minecraft Java版),中規模,5〜8人,軽度,4GB,ConoHa for GAME,4GBプラン,約2200円,conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,プレイヤーの行動範囲拡大や軽量プラグイン導入にも対応できる4GBが最適です。
-minecraft-java-large-xserver,マインクラフト (Minecraft Java版),大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★★☆（Forge/Paper導入推奨）,工業MODや大型MODパック導入時はメモリ消費が急増するため8GB以上が必須です。
-minecraft-bedrock-small-conoha,マインクラフト (Minecraft 統合版/Bedrock),少人数,2〜4人,なし,2GB,ConoHa for GAME,2GBプラン,約1100円,conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,統合版はJava版より軽量なため4人程度のバニラなら2GBプランで快適に動きます。
-minecraft-bedrock-medium-xserver,マインクラフト (Minecraft 統合版/Bedrock),中規模,5〜8人,軽度,4GB,Xserver VPS,4GBプラン,約2200円,conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,複数人での描画距離確保やアドオン追加を行っても動作が重くならない4GBが推奨です。
-minecraft-bedrock-large-xserver,マインクラフト (Minecraft 統合版/Bedrock),大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★★☆（アドオン管理が必要）,10人以上の同時接続や大量のMob出現時でもサーバー遅延を起こさない8GBが安心です。
-rust-server-small-conoha,Rust,少人数,2〜4人,なし,8GB,ConoHa for GAME,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,マップ生成とオブジェクト配置に最低でも8GBのメモリを要求するため少人数でも必須です。
-rust-server-medium-xserver,Rust,中規模,5〜8人,軽度,16GB,Xserver VPS,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★★☆（ワイプ・保守設定あり）,中規模以上では建築物の増加に伴いメモリ消費が激増するため16GBが安定の基準です。
-rust-server-large-xserver,Rust,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,約18000円,conoha_32gb,xserver_32gb,★★★（Oxide/プラグイン調整推奨）,MOD導入や大人数でのPvPサーバー運用には高スペックな32GBプランが適しています。
-ark-sa-small-xserver,ARK: Survival Ascended,少人数,2〜4人,なし,16GB,Xserver VPS,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★★☆（高負荷ゲームのため注意）,UE5採用により起動時だけで12GB以上消費するため少人数でも16GBが最低条件です。
-ark-sa-medium-xserver,ARK: Survival Ascended,中規模,5〜8人,なし,32GB,Xserver VPS,32GBプラン,約18000円,conoha_32gb,xserver_32gb,★★☆（定期再起動メンテナンス推奨）,恐竜テイム数の増加や建築拡大によるメモリクラッシュを防ぐため32GBが必須です。
-ark-sa-large-xserver,ARK: Survival Ascended,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,約18000円,conoha_32gb,xserver_32gb,★★★（MOD競合・負荷管理必須）,大型MODや大規模建築が重なる場合は最高スペックの32GB環境が強く推奨されます。
-7dtd-server-small-conoha,7 Days to Die,少人数,2〜4人,なし,8GB,ConoHa for GAME,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,マップ生成時のメモリ負荷が高く4人プレイでも安定動作には8GBプランが最適です。
-7dtd-server-medium-xserver,7 Days to Die,中規模,5〜8人,軽度,16GB,Xserver VPS,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★★☆（XML編集・設定調整あり）,フェラルブラッドムーン時の大量ゾンビ描画と処理落ちを防ぐため16GBが安心です。
-7dtd-server-large-xserver,7 Days to Die,大規模,9人以上またはMOD/設定拡張,あり,16GB,Xserver VPS,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★★★（大型MOD・定期初期化推奨）,大型MOD導入時や大人数プレイ時のラグを抑え快適なサバイバルを維持できます。
-valheim-server-small-conoha,Valheim,少人数,2〜4人,なし,4GB,ConoHa for GAME,4GBプラン,約2200円,conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,サーバー負荷が比較的低いため4人以下のバニラ環境なら4GBでコスト良く遊べます。
-valheim-server-medium-conoha,Valheim,中規模,5〜8人,軽度,8GB,ConoHa for GAME,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,拠点の開拓と探索エリアが広がる中規模環境ではメモリ8GBが最も安定します。
-valheim-server-large-xserver,Valheim,大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★★☆（Valheim Plus等導入対応）,Valheim Plus等のMOD導入や大人数接続でも8GBあれば十分に対応可能です。
-project-zomboid-small-conoha,Project Zomboid,少人数,2〜4人,なし,4GB,ConoHa for GAME,4GBプラン,約2200円,conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,バニラの少人数プレイであれば4GBメモリでカクつきなくスムーズに動作します。
-project-zomboid-medium-xserver,Project Zomboid,中規模,5〜8人,軽度,8GB,Xserver VPS,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★★☆（Workshop MOD設定あり）,探索範囲の拡大やゾンビ密度の処理を安定させるために中規模では8GBが適切です。
-project-zomboid-large-xserver,Project Zomboid,大規模,9人以上またはMOD/設定拡張,あり,16GB,Xserver VPS,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★★☆（多数のSteam MOD管理あり）,車両MODやマップ拡張MODを大量導入した長期マルチには16GBが強く推奨されます。
-enshrouded-server-small-conoha,Enshrouded,少人数,2〜4人,なし,8GB,ConoHa for GAME,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,ボクセルベースの地形変形データを処理するため少人数でも8GBの確保が推奨されます。
-enshrouded-server-medium-xserver,Enshrouded,中規模,5〜8人,なし,16GB,Xserver VPS,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★★☆（公式推奨スペック準拠）,複数プレイヤーが異なる拠点で作業する中規模環境では公式推奨の16GBが安定します。
-enshrouded-server-large-xserver,Enshrouded,大規模,9人以上またはMOD/設定拡張,あり,16GB,Xserver VPS,16GBプラン,約9000円,conoha_16gb,xserver_16gb,★★☆（16人マルチ対応構成）,最大16人のマルチプレイで広大な霧を同時探索するなら16GBプラン一択です。
-terraria-server-small-conoha,Terraria,少人数,2〜4人,なし,2GB,ConoHa for GAME,2GBプラン,約1100円,conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,2Dゲームで非常に軽量なため少人数バニラであれば最安の2GBで快適に遊べます。
-terraria-server-medium-conoha,Terraria,中規模,5〜8人,軽度,4GB,ConoHa for GAME,4GBプラン,約2200円,conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,ハードモード移行後のボス戦や弾幕処理が激しくなる中規模では4GBが安心です。
-terraria-server-large-xserver,Terraria,大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,約4500円,conoha_8gb,xserver_8gb,★★☆（tModLoaderサーバー設定あり）,Calamity等の大型MODパック（tModLoader）環境には8GBが最適です。
+palworld-server-small-xserver,パルワールド,少人数,2〜4人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,メモリ消費が激しいゲームのため4人以下でも8GBが必須となり最も安定稼働します。
+palworld-server-medium-xserver,パルワールド,中規模,5〜8人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★☆☆（専用テンプレートあり即起動）,拠点作業やマルチ探索時のメモリリークに耐えるため中規模では16GBが推奨されます。
+palworld-server-large-xserver,パルワールド,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★☆（設定変更や定期再起動が必要）,拠点密集や大規模同時接続によるクラッシュを防ぐため32GBの潤沢なメモリが必要です。
+minecraft-java-small-xserver,マインクラフト (Minecraft Java版),少人数,2〜4人,なし,2GB,Xserver VPS,2GBプラン,"約1,100円",conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,バニラの少人数プレイなら2GBで十分快適に動作し月額コストを最小限に抑えられます。
+minecraft-java-medium-xserver,マインクラフト (Minecraft Java版),中規模,5〜8人,軽度,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,プレイヤーの行動範囲拡大や軽量プラグイン導入にも対応できる4GBが最適です。
+minecraft-java-large-xserver,マインクラフト (Minecraft Java版),大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（Forge/Paper導入推奨）,工業MODや大型MODパック導入時はメモリ消費が急増するため8GB以上が必須です。
+minecraft-bedrock-small-xserver,マインクラフト (Minecraft 統合版/Bedrock),少人数,2〜4人,なし,2GB,Xserver VPS,2GBプラン,"約1,100円",conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,統合版はJava版より軽量なため4人程度のバニラなら2GBプランで快適に動きます。
+minecraft-bedrock-medium-xserver,マインクラフト (Minecraft 統合版/Bedrock),中規模,5〜8人,軽度,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,複数人での描画距離確保やアドオン追加を行っても動作が重くならない4GBが推奨です。
+minecraft-bedrock-large-xserver,マインクラフト (Minecraft 統合版/Bedrock),大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（アドオン管理が必要）,10人以上の同時接続や大量のMob出現時でもサーバー遅延を起こさない8GBが安心です。
+rust-server-small-xserver,Rust,少人数,2〜4人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,マップ生成とオブジェクト配置に最低でも8GBのメモリを要求するため少人数でも必須です。
+rust-server-medium-xserver,Rust,中規模,5〜8人,軽度,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（ワイプ・保守設定あり）,中規模以上では建築物の増加に伴いメモリ消費が激増するため16GBが安定の基準です。
+rust-server-large-xserver,Rust,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★★（Oxide/Carbon設定・プラグイン管理）,大規模拠点とプラグインの同時稼働に対応するため32GB構成が推奨されます。
+ark-sa-small-xserver,ARK: Survival Ascended,少人数,2〜4人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★☆☆（専用テンプレートあり即起動）,UE5採用による高負荷のため少人数の初期起動でも16GBメモリが必須です。
+ark-sa-medium-xserver,ARK: Survival Ascended,中規模,5〜8人,軽度,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★☆（自動バックアップ設定推奨）,恐竜のテイム数増加や建築エリア拡大に耐えるため32GBが安定のラインです。
+ark-sa-large-xserver,ARK: Survival Ascended,大規模,9人以上またはMOD/設定拡張,あり,64GB,Xserver VPS,64GBプラン,"約36,000円",conoha_64gb,xserver_64gb,★★★（手動設定・パラメータ最適化）,MOD導入や大規模部族の同時活動に対応するには最上位の64GB構成が必須となります。
+7dtd-server-small-xserver,7 Days to Die,少人数,2〜4人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,通常探索であれば8GBで軽快に動作しコストパフォーマンスに優れます。
+7dtd-server-medium-xserver,7 Days to Die,中規模,5〜8人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★☆☆（専用テンプレートあり即起動）,7日ごとのブラッドムーンホード時の一括ゾンビ湧きによる急激なメモリ圧迫を防ぎます。
+7dtd-server-large-xserver,7 Days to Die,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★☆（定期ワイプ・マップ設定管理）,大型MOD導入や最大同時ゾンビ数引き上げ時でもラグを抑えて遊べます。
+valheim-server-small-xserver,Valheim,少人数,2〜4人,なし,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,マップ生成と基本建築のみであれば4GBプランで十分スムーズにプレイできます。
+valheim-server-medium-xserver,Valheim,中規模,5〜8人,なし,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,拠点建築の規模拡大や複数地点への同時遠征による負荷を8GBで安定処理します。
+valheim-server-large-xserver,Valheim,大規模,9人以上またはMOD/設定拡張,あり,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（ValheimPlus等の設定あり）,大型拡張MOD（ValheimPlus等）や大量の地形変形による負荷を確実に防ぎます。
+project-zomboid-small-xserver,Project Zomboid,少人数,2〜4人,なし,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,バニラ設定で行動範囲が狭い序盤であれば4GBプランで快適に動作します。
+project-zomboid-medium-xserver,Project Zomboid,中規模,5〜8人,軽度,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★☆☆（専用テンプレートあり即起動）,車両移動での広域探索やゾンビの密集エリア突入時も8GBあれば安心です。
+project-zomboid-large-xserver,Project Zomboid,大規模,9人以上またはMOD/設定拡張,あり,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★★☆（Workshop MOD一括管理）,多数の車両・マップ追加MODを常時読み込ませる環境には16GBが推奨されます。
+enshrouded-server-small-xserver,Enshrouded,少人数,2〜4人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★☆☆（専用テンプレートあり即起動）,ボクセルエンジンによる地形変化と高精度描画のため最低16GBが安定基準です。
+enshrouded-server-medium-xserver,Enshrouded,中規模,5〜8人,なし,16GB,Xserver VPS,16GBプラン,"約9,000円",conoha_16gb,xserver_16gb,★☆☆（専用テンプレートあり即起動）,プレイヤーが別々のエリアに分散して探索しても16GBで耐えられます。
+enshrouded-server-large-xserver,Enshrouded,大規模,9人以上またはMOD/設定拡張,あり,32GB,Xserver VPS,32GBプラン,"約18,000円",conoha_32gb,xserver_32gb,★★☆（設定ファイルの調整推奨）,最大16人接続や大規模ボクセル拠点の建設には32GB構成が安心です。
+terraria-server-small-xserver,Terraria,少人数,2〜4人,なし,2GB,Xserver VPS,2GBプラン,"約1,100円",conoha_2gb,xserver_2gb,★☆☆（専用テンプレートあり即起動）,非常に軽量なゲームのためバニラの通常マルチなら2GBプランで余裕で動作します。
+terraria-server-medium-xserver,Terraria,中規模,5〜8人,軽度,4GB,Xserver VPS,4GBプラン,"約2,200円",conoha_4gb,xserver_4gb,★☆☆（専用テンプレートあり即起動）,ボス戦時の弾幕やアイテムドロップが密集しても4GBあれば遅延が起きません。
+terraria-server-large-xserver,Terraria,大規模,9人以上またはMOD/設定拡張,あり,8GB,Xserver VPS,8GBプラン,"約4,500円",conoha_8gb,xserver_8gb,★★☆（tModLoaderサーバー設定あり）,大型MOD（Calamityなど）を導入したマルチプレイでは8GB以上のメモリが安定します。
