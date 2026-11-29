@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'csv-parse/sync';
 
-// 1. ビルド時に全URL（30ページ分）のパスとデータを生成
 export async function getStaticPaths() {
   const csvFilePath = path.resolve('./src/data/servers.csv');
   const fileContent = fs.readFileSync(csvFilePath, 'utf-8');
@@ -15,46 +14,41 @@ export async function getStaticPaths() {
   });
 
   return records.map((record) => {
+    // 同じゲームの他プラン（自分自身を除く）を抽出
+    const relatedPlans = records.filter(
+      (r) => r.game_name.split(' ')[0] === record.game_name.split(' ')[0] && r.slug !== record.slug
+    );
+
     return {
       params: { slug: record.slug },
-      props: { item: record },
+      props: { item: record, relatedPlans },
     };
   });
 }
 
-// 2. ページごとのPropsを受け取る
-const { item } = Astro.props;
+const { item, relatedPlans } = Astro.props;
 
-// アフィリエイトリンクの変換辞書（ASPの確定リンクをここで一括管理）
+// アフィリエイトリンク辞書
 const affiliateLinks: Record<string, string> = {
-  // ConoHa用
-  conoha_2gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
-  conoha_4gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
-  conoha_8gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
-  conoha_16gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
-  conoha_32gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
-
-  // Xserver用（本番アフィリエイトURL）
   xserver_2gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
   xserver_4gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
   xserver_8gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
   xserver_16gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
   xserver_32gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
+  xserver_64gb: 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM',
 };
 
-// 推奨VPSに応じたアフィリエイトURLを取得
-const targetKey = item.recommended_vps.includes('ConoHa') ? item.conoha_link_key : item.xserver_link_key;
-const targetAffiliateUrl = affiliateLinks[targetKey] || '#';
+const ctaUrl = affiliateLinks[item.xserver_link_key] || 'https://px.a8.net/svt/ejp?a8mat=4BGWQF+DZOQK2+CO4+3H2QRM';
 ---
 
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="google-site-verification" content="WFN7ZUajZIhMqBd1UeXCqX9gCev-UjUCKfCyLXsEqkY" />
+  <meta name="google-site-verification" content="WFN7ZUajZiHMqBd1UeXCqX9gCev-UjUCkFCyLXsEqkY" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{item.game_name}サーバー推奨スペック・プラン判定【{item.player_count}】</title>
-  <meta name="description" content={`${item.game_name}を${item.player_count}（${item.scale_label}）で快適に遊ぶための推奨VPSプランと必要メモリ容量（${item.required_ram}）の解説。`} />
+  <title>{item.game_name}サーバー推奨スペック・プラン判定【{item.scale_label}】</title>
+  <meta name="description" content={`${item.game_name}の${item.scale_label}（${item.player_count}）で快適に遊ぶための推奨VPSプランと必要メモリ容量（${item.required_ram}）の解説。`} />
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 760px; margin: 0 auto; padding: 20px; }
     .badge { display: inline-block; background: #e2e8f0; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; }
@@ -62,13 +56,24 @@ const targetAffiliateUrl = affiliateLinks[targetKey] || '#';
     .spec-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
     .spec-table th, .spec-table td { border-bottom: 1px solid #e2e8f0; padding: 10px; text-align: left; }
     .spec-table th { background: #edf2f7; width: 35%; }
-    .cta-button { display: block; text-align: center; background: #0284c7; color: #fff; font-weight: bold; font-size: 1.1rem; padding: 14px; border-radius: 6px; text-decoration: none; margin-top: 20px; transition: background 0.2s; }
+    .cta-button { display: block; text-align: center; background: #0284c7; color: #fff; font-weight: bold; font-size: 1.1rem; padding: 14px; border-radius: 6px; text-decoration: none; margin-top: 20px; }
     .cta-button:hover { background: #0369a1; }
     .note { font-size: 0.9rem; color: #64748b; margin-top: 10px; }
+
+    /* 内部リンク・関連プラン用スタイル */
+    .related-box { margin-top: 40px; border-top: 2px dashed #cbd5e1; padding-top: 24px; }
+    .related-box h3 { font-size: 1.15rem; margin-bottom: 12px; color: #1e293b; }
+    .related-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .related-item a { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 16px; text-decoration: none; color: #1e293b; transition: all 0.2s; }
+    .related-item a:hover { border-color: #0284c7; background: #f0f9ff; }
+    .related-scale { font-weight: bold; }
+    .related-spec { font-size: 0.9rem; color: #64748b; }
+    .back-home { display: inline-block; margin-top: 20px; color: #0284c7; text-decoration: none; font-size: 0.95rem; }
+    .back-home:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="badge">{item.game_name} / {item.scale_label}環境</div>
+  <div class="badge">{item.game_name} / {item.scale_label}</div>
   <h1>{item.game_name} マルチサーバー推奨スペック判定</h1>
   <p><strong>想定プレイ人数：</strong>{item.player_count} ｜ <strong>MOD導入：</strong>{item.mod_support}</p>
 
@@ -102,11 +107,29 @@ const targetAffiliateUrl = affiliateLinks[targetKey] || '#';
       <p style="margin-top: 4px;">{item.recommend_reason}</p>
     </div>
 
-    <!-- アフィリエイトリンクへのCTAボタン -->
-    <a href={targetAffiliateUrl} target="_blank" rel="noopener noreferrer sponsored" class="cta-button">
+    <a href={ctaUrl} target="_blank" rel="noopener noreferrer nofollow" class="cta-button">
       {item.recommended_vps} 公式で {item.plan_name} を確認する →
     </a>
     <p class="note">※テンプレートを利用すれば初期コマンド入力なしで数分で立ち上がります。</p>
   </div>
+
+  <!-- 同一ゲームの別環境・プランへの内部リンク -->
+  {relatedPlans.length > 0 && (
+    <div class="related-box">
+      <h3>同ゲームの別プラン・他環境を見る</h3>
+      <ul class="related-list">
+        {relatedPlans.map((rel) => (
+          <li class="related-item">
+            <a href={`/${rel.slug}/`}>
+              <span class="related-scale">【{rel.scale_label}】{rel.player_count}</span>
+              <span class="related-spec">推奨: {rel.required_ram} ({rel.plan_name}) →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <p><a href="/" class="back-home">← 全ゲーム推奨スペック一覧（トップ）へ戻る</a></p>
 </body>
 </html>
